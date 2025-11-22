@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121416;
+            min-height: 100vh;
+            color: #e6e6e6;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: linear-gradient(135deg, #0f928a, #0aa0a0);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        .navbar h1 {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            color: #dffefe;
+            text-decoration: none;
+            margin-left: 15px;
+            padding: 7px 14px;
+            border-radius: 6px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .navbar a:hover {
+            background: rgba(255,255,255,0.22);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .content-card {
+            background: #1a1c1f;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            border: 1px solid #25282b;
+        }
+
+        .content-card h1 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 26px;
+        }
+
+        /* BUTTONS */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn, .add-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #4f5457, #323639);
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, #606568, #3c3f42);
+            transform: translateY(-2px);
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #1dbbb3, #14c9c0);
+        }
+
+        .add-btn:hover {
+            background: linear-gradient(135deg, #16a39c, #11b3aa);
+            transform: translateY(-2px);
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            margin-top: 20px;
+        }
+
+        thead tr {
+            background: linear-gradient(135deg, #0f928a, #0aa0a0);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        thead th:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        thead th:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+        tbody tr {
+            background: #181a1c;
+            transition: 0.3s;
+        }
+
+        tbody tr:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+
+        td {
+            padding: 15px;
+            font-size: 14px;
+            color: #d1d1d1;
+        }
+
+        tbody tr td:first-child {
+            border-left: 4px solid #14c9c0;
+            border-radius: 10px 0 0 10px;
+        }
+
+        tbody tr td:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* ACTION BUTTONS */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-edit {
+            background: #17b7af;
+        }
+        .btn-edit:hover {
+            background: #149d96;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+        }
+        .btn-delete:hover {
+            background: #b82836;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1>Student Enrollment System</h1>
+    <div>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'user_logout' %}">Logout</a>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+    <div class="content-card">
+
+        <h1>Student Feedback</h1>
+
+        <div class="btn-group">
+            <a href="{% url 'dashboard' %}" class="back-btn">← Back to Dashboard</a>
+            <a href="{% url 'add_feedback' %}" class="add-btn">+ Add New Feedback</a>
+        </div>
+
+        {% if Feedback %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Feedback ID</th>
+                    <th>Student ID</th>
+                    <th>Department</th>
+                    <th>Comment</th>
+                    <th>Rating</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for Each_feedback in Feedback %}
+                <tr>
+                    <td>{{ Each_feedback.student_feedbackid }}</td>
+                    <td>{{ Each_feedback.student_id }}</td>
+                    <td>{{ Each_feedback.dept_name }}</td>
+                    <td>{{ Each_feedback.student_comment }}</td>
+                    <td>{{ Each_feedback.student_rating }}</td>
+
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{% url 'edit_feedback' Each_feedback.pk %}" class="btn-edit">Edit</a>
+                            <a href="{% url 'delete_feedback' Each_feedback.pk %}" class="btn-delete">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+        <div class="empty-state">No feedback found.</div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121416;
+            color: #e6e6e6;
+        }
+
+        /* ============== NAVBAR ============== */
+        .navbar {
+            background: linear-gradient(135deg, #0f928a, #0aa0a0);
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        .navbar h1 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: 0.3s;
+            background: rgba(255,255,255,0.18);
+        }
+
+        .navbar a:hover {
+            background: rgba(255,255,255,0.35);
+        }
+
+        /* ============== CONTAINER ============== */
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* ============== CARD ============== */
+        .content-card {
+            background: #1a1c1f;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+            border: 1px solid #222527;
+        }
+
+        .content-card h1 {
+            color: #40e0d0;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        /* ============== BACK BUTTON ============== */
+        .back-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #1dbbb3, #14c9c0);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(20, 201, 192, 0.4);
+        }
+
+        .btn-group {
+            margin-bottom: 20px;
+        }
+
+        /* ============== ALERT MESSAGE ============== */
+        .alert {
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background-color: #113a32;
+            color: #5df8c4;
+            border-left: 4px solid #14c9c0;
+        }
+
+        /* ============== DARK TABLE ============== */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        .data-table thead tr {
+            background: #0d6e68;
+            color: white;
+        }
+
+        .data-table thead th {
+            padding: 14px;
+            text-align: left;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .data-table tbody tr {
+            background: #17191b;
+            border-bottom: 1px solid #2a2d2f;
+            transition: 0.2s;
+        }
+
+        .data-table tbody tr:hover {
+            background: #1f2124;
+            transform: translateX(4px);
+        }
+
+        .data-table tbody td {
+            padding: 14px;
+            font-size: 14px;
+            color: #d0d0d0;
+        }
+
+        .data-table tbody td:first-child {
+            border-left: 4px solid #14c9c0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+
+        .empty-state p {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h1>Student Enrollment System</h1>
+        <div>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'user_logout' %}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="content-card">
+
+            <h1>Student Information</h1>
+
+            <div class="btn-group">
+                <a href="{% url 'dashboard' %}" class="back-btn">← Back to Dashboard</a>
+            </div>
+
+            {% if Student %}
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for Each_student in Student %}
+                        <tr>
+                            <td>{{ Each_student.student_id }}</td>
+                            <td>{{ Each_student.first_name }}</td>
+                            <td>{{ Each_student.last_name }}</td>
+                            <td>{{ Each_student.email_address }}</td>
+                            <td>{{ Each_student.address }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            {% else %}
+                <div class="empty-state">
+                    <p>No students found</p>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>

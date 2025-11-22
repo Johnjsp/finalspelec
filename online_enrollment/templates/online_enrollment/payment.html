@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Payments</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121416;
+            min-height: 100vh;
+            color: #e6e6e6;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background: linear-gradient(135deg, #0f928a, #0aa0a0);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        .navbar h1 {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links a {
+            color: #dffefe;
+            text-decoration: none;
+            margin-left: 15px;
+            padding: 7px 14px;
+            border-radius: 6px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.22);
+        }
+
+        /* ========== CONTAINER ========== */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .content-card {
+            background: #1a1c1f;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            border: 1px solid #25282b;
+        }
+
+        .content-card h1 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn,
+        .add-btn {
+            padding: 10px 18px;
+            text-decoration: none;
+            color: white;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #4f5457, #323639);
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, #606568, #3c3f42);
+            transform: translateY(-2px);
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #1dbbb3, #14c9c0);
+        }
+
+        .add-btn:hover {
+            background: linear-gradient(135deg, #16a39c, #11b3aa);
+            transform: translateY(-2px);
+        }
+
+        /* ========== TABLE ========== */
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            margin-top: 20px;
+        }
+
+        .data-table thead tr {
+            background: linear-gradient(135deg, #0f928a, #0aa0a0);
+            color: white;
+        }
+
+        .data-table thead th {
+            padding: 15px;
+            text-align: left;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .data-table thead th:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        .data-table thead th:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+        .data-table tbody tr {
+            background: #181a1c;
+            transition: 0.3s;
+        }
+
+        .data-table tbody tr:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+
+        .data-table tbody td {
+            padding: 15px;
+            color: #d1d1d1;
+            font-size: 14px;
+        }
+
+        .data-table tbody tr td:first-child {
+            border-left: 4px solid #14c9c0;
+            border-radius: 10px 0 0 10px;
+        }
+
+        .data-table tbody tr td:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* ========== ACTION BUTTONS ========== */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-edit {
+            background: #17b7af;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #149d96;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #b82836;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #a4a4a4;
+        }
+
+        .empty-state p {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h1>Student Enrollment System</h1>
+        <div class="nav-links">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'user_logout' %}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="content-card">
+            <h1>Student Payments</h1>
+
+            <div class="btn-group">
+                <a href="{% url 'dashboard' %}" class="back-btn">← Back to Dashboard</a>
+                <a href="{% url 'add_payment' %}" class="add-btn">+ Add New Payment</a>
+            </div>
+
+            {% if Payment %}
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Amount</th>
+                        <th>Payment Date</th>
+                        <th>Payment Method</th>
+                        <th>Payment ID</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for pay in Payment %}
+                    <tr>
+                        <td>{{ pay.student_id }}</td>
+                        <td>${{ pay.student_amount }}</td>
+                        <td>{{ pay.payment_date }}</td>
+                        <td>{{ pay.payment_method }}</td>
+                        <td>{{ pay.payment_id }}</td>
+
+                        <td>
+                            <div class="action-buttons">
+                                <a href="{% url 'edit_payment' pay.pk %}" class="btn-edit">Edit</a>
+                                <a href="{% url 'delete_payment' pay.pk %}" class="btn-delete">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <p>No payments found</p>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

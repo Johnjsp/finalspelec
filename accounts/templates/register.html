@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Student Enrollment System</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #1e293b;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        color: #e2e8f0;
+    }
+
+    .register-container {
+        background: #0f172a;
+        padding: 35px;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 450px;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .register-header {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .register-header h1 {
+        color: #f1f5f9; /* brighter */
+        font-size: 26px;
+        margin-bottom: 5px;
+        font-weight: 600;
+    }
+
+    .register-header p {
+        color: #cbd5e1; /* brighter */
+        font-size: 14px;
+    }
+
+    label {
+        color: #e2e8f0; /* brighter */
+        font-size: 15px;
+        margin-bottom: 6px;
+        display: block;
+        font-weight: 500;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+        background: #1e293b;
+        border: 1px solid #475569; /* brighter */
+        border-radius: 6px;
+        color: #f8fafc; /* brighter */
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: #14b8a6;
+        outline: none;
+        background: #1e293b;
+        box-shadow: 0 0 8px rgba(20, 184, 166, 0.4);
+    }
+
+    .btn-register {
+        width: 100%;
+        padding: 12px;
+        background: #14b8a6;
+        border: none;
+        border-radius: 6px;
+        color: #ffffff;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+    }
+
+    .btn-register:hover {
+        background: #0d9488;
+        box-shadow: 0 4px 14px rgba(20, 184, 166, 0.45);
+    }
+
+    .alert {
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    .alert-error {
+        background: #3f1f1f;
+        color: #fca5a5;
+        border: 1px solid #7f1d1d;
+    }
+
+    .alert-success {
+        background: #1b3c2d;
+        color: #86efac;
+        border: 1px solid #14532d;
+    }
+
+    .errorlist {
+        list-style: none;
+        font-size: 13px;
+        margin-top: 6px;
+        color: #f87171;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 20px;
+        color: #cbd5e1; /* brighter */
+        font-size: 14px;
+    }
+
+    .login-link a {
+        color: #14b8a6;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .login-link a:hover {
+        text-decoration: underline;
+    }
+
+    .form p {
+        margin-bottom: 22px; /* adjust as needed */
+    }
+    .btn-register {
+        margin-top: 10px;
+    }
+
+
+</style>
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-header">
+            <h1>Create Account</h1>
+            <p>Register to access the Student Enrollment System</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}<br>
+            {{ form.as_p }}<br>
+            <button type="submit" class="btn-register">Register</button>
+        </form>
+
+        <div class="login-link">
+            <p>Already have an account? <a href="{% url 'user_login' %}">Login here</a></p>
+        </div>
+    </div>
+</body>
+</html>

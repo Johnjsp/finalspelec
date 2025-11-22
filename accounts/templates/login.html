@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Daeho's University</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121416;
+            color: #e6e6e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* ============== LOGIN BOX ============== */
+        .login-box {
+            background: #1b1d20;
+            padding: 40px 35px;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.55);
+            border: 1px solid #25282b;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            font-size: 26px;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #27f0bf, #16e0c7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-header p {
+            color: #9ea5a7;
+            font-size: 14px;
+        }
+
+        /* ============== ALERT MESSAGE ============== */
+        .alert {
+            background: #3c1d1d;
+            color: #ffb3b3;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #e63946;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* ============== FORM INPUTS ============== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #d1d1d1;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #17191b;
+            border: 2px solid #222527;
+            border-radius: 10px;
+            color: #e6e6e6;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #1dbbb3;
+            box-shadow: 0 0 8px rgba(29,187,179,0.4);
+            outline: none;
+        }
+
+        /* ============== LOGIN BUTTON ============== */
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1dbbb3, #14c9c0);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, #13a399, #0fb5ad);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        /* ============== REGISTER LINK ============== */
+        .register {
+            text-align: center;
+            margin-top: 20px;
+            color: #9ea5a7;
+        }
+
+        .register a {
+            color: #27f0bf;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register a:hover {
+            text-decoration: underline;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="login-box">
+
+        <div class="login-header">
+            <h1>Daeho's University</h1>
+            <p>Login to continue</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <div class="register">
+            <p>Don't have an account?
+                <a href="{% url 'user_register' %}">Register here</a>
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!-- edit_department.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Department - Daeho's University</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121416;
+            color: #e6e6e6;
+        }
+
+        /* ================= NAVBAR (same as dashboard) ================= */
+        .navbar {
+            background: linear-gradient(135deg, #0f928a, #0aa0a0);
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+        }
+
+        .navbar h1 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .navbar a {
+            padding: 8px 18px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: rgba(255,255,255,0.45);
+        }
+
+        /* ================= CONTAINER ================= */
+        .container {
+            max-width: 800px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        /* ================= FORM CARD ================= */
+        .form-card {
+            background: #1a1c1f;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+            border: 1px solid #222527;
+        }
+
+        .form-card h2 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #40e0d0;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        /* ================= FORM FIELDS ================= */
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cfd0d1;
+        }
+
+        form input,
+        form textarea,
+        form select {
+            width: 100%;
+            padding: 12px;
+            background: #17191b;
+            border: 1px solid #25282b;
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        form input:focus,
+        form textarea:focus,
+        form select:focus {
+            border-color: #27f0bf;
+            outline: none;
+        }
+
+        /* ================= BUTTON ================= */
+        button[type="submit"] {
+            width: 100%;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #1dbbb3, #14c9c0);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(135deg, #13a399, #0fb5ad);
+            transform: translateY(-3px);
+        }
+
+        /* ================= SUCCESS MESSAGE ================= */
+        .alert-success {
+            background: #1b3a2c;
+            border-left: 4px solid #28a745;
+            padding: 14px;
+            border-radius: 10px;
+            color: #b6ffd3;
+            font-size: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.35);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h1>Edit Department</h1>
+        <div>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'user_logout' %}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert-success">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <a href="{% url 'Student_department' %}" class="back-btn">← Back to Departments</a>
+
+        <div class="form-card">
+            <h2>Edit Department</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Update Department</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
